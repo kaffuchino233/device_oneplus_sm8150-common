@@ -136,6 +136,7 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.set_touch_timer_ms=2500 \
     ro.surface_flinger.set_display_power_timer_ms=500 \
     ro.surface_flinger.use_content_detection_for_refresh_rate=true \
+    ro.surface_flinger.supports_background_blur=1 \
     persist.sys.sf.native_mode=0
 
 PRODUCT_VENDOR_PROPERTIES += \
