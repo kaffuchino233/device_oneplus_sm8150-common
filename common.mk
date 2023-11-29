@@ -112,7 +112,8 @@ TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
 
 # Dolby Manager
 PRODUCT_PACKAGES += \
-    DolbyManager
+    DolbyManager \
+    libstagefright_foundation-v33
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.dolby.dax.version=DAX3_3.6.0.12_r1 \
