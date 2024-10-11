@@ -64,28 +64,36 @@ if [ -z "${SRC}" ]; then
 fi
 
 function blob_fixup() {
-    case "${DEVICE}" in
-        oneplus7t | oneplus7tpro | oneplus7tpronr)
-        case "${1}" in
-            vendor/lib64/libgf_ud_hal.so)
-            [ "$2" = "" ] && return 0
-            sed -i "s|vendor.boot.verifiedbootstate|vendor.boot.fingerprintbstate|g" "${2}"
-            ;;
-            vendor/lib64/mediadrm/libwvdrmengine.so|vendor/lib64/libwvhidl.so)
-            [ "$2" = "" ] && return 0
-            grep -q "libcrypto_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcrypto_shim.so" "${2}"
-            ;;
-            vendor/etc/seccomp_policy/atfwd@2.0.policy | vendor/etc/seccomp_policy/wfdhdcphalservice.policy)
-            [ -n "$(tail -c 1 "${2}")" ] && echo >> "${2}"
-            grep -q "gettid: 1" "${2}" || echo "gettid: 1" >> "${2}"
-            ;;
+    case "${1}" in
+        vendor/lib64/mediadrm/libwvdrmengine.so|vendor/lib64/libwvhidl.so)
+        [ "$2" = "" ] && return 0
+        grep -q "libcrypto_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcrypto_shim.so" "${2}"
+        ;;
+    *)
+        case "${DEVICE}" in
+            oneplus7t | oneplus7tpro | oneplus7tpronr)
+            case "${1}" in
+                vendor/lib64/libgf_ud_hal.so)
+                [ "$2" = "" ] && return 0
+                sed -i "s|vendor.boot.verifiedbootstate|vendor.boot.fingerprintbstate|g" "${2}"
+                ;;
+                vendor/etc/seccomp_policy/atfwd@2.0.policy | vendor/etc/seccomp_policy/wfdhdcphalservice.policy)
+                [ -n "$(tail -c 1 "${2}")" ] && echo >> "${2}"
+                grep -q "gettid: 1" "${2}" || echo "gettid: 1" >> "${2}"
+                ;;
+            *)
+                return 1
+                ;;
+            esac
+            return 0
+        ;;
         *)
             return 1
             ;;
         esac
-        return 0
-    ;;
+        ;;
     esac
+    return 0
 }
 
 function blob_fixup_dry() {
