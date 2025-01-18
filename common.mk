@@ -489,8 +489,5 @@ PRODUCT_PACKAGES += \
     libprocessgroup.vendor:32 \
     libwfdaac_vendor
 
-PRODUCT_BOOT_JARS += \
-    WfdCommon
-
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8150-common/sm8150-common-vendor.mk)
