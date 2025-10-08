@@ -157,7 +157,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_ENABLE_UFFD_GC := true
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.bpf.kver_override=5.4.186
+    ro.bpf.kver_override=5.4.299
 
 
 # DPM
