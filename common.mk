@@ -334,7 +334,6 @@ PRODUCT_PACKAGES += \
     libcurl.vendor:64 \
     libjson \
     libjsoncpp.vendor \
-    libqti_vndfwk_detect.vendor \
     libsqlite.vendor:64 \
 
 # RIL
