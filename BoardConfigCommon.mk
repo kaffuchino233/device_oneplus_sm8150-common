@@ -146,8 +146,12 @@ BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_USERIMAGES_USE_F2FS := true
 
 # Sepolicy
-BOARD_VENDOR_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/vendor
-PRODUCT_PRIVATE_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/private
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    $(VENDOR_PATH)/sepolicy/vendor \
+    $(VENDOR_PATH)/sepolicy/vendor/qcom
+PRODUCT_PRIVATE_SEPOLICY_DIRS += \
+    $(VENDOR_PATH)/sepolicy/private \
+    $(VENDOR_PATH)/sepolicy/private/qcom
 PRODUCT_PUBLIC_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/public
 
 # Sensors
