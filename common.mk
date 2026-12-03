@@ -362,7 +362,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1-service.oneplus_msmnile \
     libdumpstateutil.vendor:64 \
     libsensorndkbridge \
-    sensors.oplus
+    sensors.udfps
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
