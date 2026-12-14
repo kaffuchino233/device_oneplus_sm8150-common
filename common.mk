@@ -156,6 +156,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.3.vendor \
     android.hardware.drm-service.clearkey \
+    libcrypto_shim \
     wvmkiller
 
 # fastbootd
@@ -482,10 +483,14 @@ PRODUCT_PACKAGES += \
 
 # WiFi Display
 PRODUCT_PACKAGES += \
+    libbinder_shim \
+    libgui_shim \
+    libinput_shim \
     libnl \
     libpng.vendor:32 \
     libprocessgroup.vendor:32 \
-    libwfdaac_vendor
+    libwfdaac_vendor \
+    libwfdservice_shim
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8150-common/sm8150-common-vendor.mk)
