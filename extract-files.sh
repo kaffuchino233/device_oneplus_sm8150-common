@@ -86,17 +86,9 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i "s/\/my_product/\/product/" "${2}"
             ;;
-        system/framework/WfdCommon.jar)
-            [ "$2" = "" ] && return 0
-            apktool_patch "${2}" "${MY_DIR}/blob-patches/WfdCommon.patch"
-            ;;
         system_ext/framework/oplus-ims-ext.jar)
             [ "$2" = "" ] && return 0
             apktool_patch "${2}" "${MY_DIR}/blob-patches/oplus-ims-ext.patch" -r
-            ;;
-        system_ext/lib64/libwfdservice.so)
-            [ "$2" = "" ] && return 0
-            sed -i "s/android.media.audio.common.types-V4-cpp.so/android.media.audio.common.types-V5-cpp.so/" "${2}"
             ;;
         vendor/etc/libnfc-nci.conf)
             [ "$2" = "" ] && return 0
