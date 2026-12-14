@@ -225,12 +225,12 @@ PRODUCT_PACKAGES += \
     init.oplus.sh \
     init.oplus.hall.sh \
     init.qcom.early_boot.sh \
+    init.qcom.post_boot.sh \
     init.qcom.rc \
     init.qcom.recovery.rc \
     init.qcom.sh \
     init.qcom.usb.rc \
     init.qcom.usb.sh \
-    init.target.power.rc \
     init.target.rc \
     ueventd.oplus.rc \
     ueventd.qcom.rc
