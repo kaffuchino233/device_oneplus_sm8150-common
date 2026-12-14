@@ -82,25 +82,9 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             grep -q libcrypto_shim.so "${2}" || "${PATCHELF}" --add-needed libcrypto_shim.so "${2}"
             ;;
-        product/app/PowerOffAlarm/PowerOffAlarm.apk)
-            [ "$2" = "" ] && return 0
-            apktool_patch "${2}" "${MY_DIR}/blob-patches/PowerOffAlarm.patch" -s
-            ;;
         product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml)
             [ "$2" = "" ] && return 0
             sed -i "s/\/my_product/\/product/" "${2}"
-            ;;
-        system/framework/WfdCommon.jar)
-            [ "$2" = "" ] && return 0
-            apktool_patch "${2}" "${MY_DIR}/blob-patches/WfdCommon.patch"
-            ;;
-        system_ext/framework/oplus-ims-ext.jar)
-            [ "$2" = "" ] && return 0
-            apktool_patch "${2}" "${MY_DIR}/blob-patches/oplus-ims-ext.patch" -r
-            ;;
-        system_ext/lib64/libwfdservice.so)
-            [ "$2" = "" ] && return 0
-            sed -i "s/android.media.audio.common.types-V4-cpp.so/android.media.audio.common.types-V5-cpp.so/" "${2}"
             ;;
         vendor/etc/libnfc-nci.conf)
             [ "$2" = "" ] && return 0
