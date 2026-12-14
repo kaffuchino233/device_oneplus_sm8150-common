@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 #
 # SPDX-FileCopyrightText: 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
@@ -5,24 +6,13 @@
 
 import os
 import shutil
+import sys
 import zipfile
 from fnmatch import fnmatch
 
-from extract_utils.fixups_blob import (
-    BlobFixupCtx,
-    File,
-)
 
-
-def blob_fixup(
-    ctx: BlobFixupCtx,
-    file: File,
-    file_path: str,
-    *args,
-    tmp_dir: str,
-    **kwargs,
-):
-    tmp_path = os.path.join(tmp_dir, 'file.zip')
+def patch(file_path: str):
+    tmp_path = f'{file_path}.tmp'
 
     with (
         zipfile.ZipFile(file_path) as zin,
@@ -54,3 +44,12 @@ def blob_fixup(
             zout.writestr(out, zin.read(info.filename))
 
     shutil.copy2(tmp_path, file_path)
+    os.remove(tmp_path)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        print(f'usage: {sys.argv[0]} <resources.zip>', file=sys.stderr)
+        sys.exit(1)
+
+    patch(sys.argv[1])
