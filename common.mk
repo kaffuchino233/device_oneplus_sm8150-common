@@ -314,6 +314,7 @@ TARGET_COMMON_QTI_COMPONENTS := \
     adreno \
     alarm \
     av \
+    overlay \
     perf \
     wfd \
     wlan
