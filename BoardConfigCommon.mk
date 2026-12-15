@@ -118,7 +118,7 @@ BOARD_ROOT_EXTRA_SYMLINKS += /vendor/odm/vendor:/odm/vendor
 VENDOR_SECURITY_PATCH := 2022-12-05
 
 # SEPolicy
-include device/lineage/sepolicy/libion/sepolicy.mk
+include device/neoteric/sepolicy/libion/sepolicy.mk
 include hardware/oplus/sepolicy/qti/SEPolicy.mk
 include $(COMMON_PATH)/sepolicy/SEPolicy.mk
 
